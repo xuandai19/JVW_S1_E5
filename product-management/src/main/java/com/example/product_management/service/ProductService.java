@@ -20,4 +20,24 @@ public class ProductService {
     public List<Product> getAllProducts() {
         return products;
     }
+
+    public Product addProduct(Product product) {
+        products.add(product);
+        return product;
+    }
+
+    public Product updateProduct(int id, Product newProduct) {
+        for (Product product : products) {
+            if (product.getId() == id) {
+                product.setName(newProduct.getName());
+                product.setPrice(newProduct.getPrice());
+                return product;
+            }
+        }
+        return null;
+    }
+
+    public boolean deleteProduct(int id) {
+        return products.removeIf(product -> product.getId() == id);
+    }
 }
